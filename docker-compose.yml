@@ -1,0 +1,62 @@
+services:
+  payments-db:
+    image: postgres:16
+    container_name: ledgerline-payments-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: payments_db
+      POSTGRES_USER: ${PAYMENTS_DB_USER:-ledgerline}
+      POSTGRES_PASSWORD: ${PAYMENTS_DB_PASSWORD:-ledgerline}
+    volumes:
+      - payments_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PAYMENTS_DB_USER:-ledgerline} -d payments_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ledger-db:
+    image: postgres:16
+    container_name: ledgerline-ledger-db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: ledger_db
+      POSTGRES_USER: ${LEDGER_DB_USER:-ledgerline}
+      POSTGRES_PASSWORD: ${LEDGER_DB_PASSWORD:-ledgerline}
+    volumes:
+      - ledger_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LEDGER_DB_USER:-ledgerline} -d ledger_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: ledgerline-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.13.0
+    container_name: ledgerline-toxiproxy
+    ports:
+      - "8474:8474"   # Toxiproxy HTTP control API
+      - "15432:15432" # Chaos proxy -> payments-db
+      - "16379:16379" # Chaos proxy -> redis
+      - "18081:18081" # Chaos proxy -> ledger-service
+      - "18082:18082" # Chaos proxy -> bank-simulator
+
+volumes:
+  payments_db_data:
+  ledger_db_data:
+  redis_data:
