@@ -20,8 +20,9 @@
     <description>Multi-module parent POM for Ledgerline payments engine (simulated money)</description>
 
     <modules>
-        <!-- Modules will be registered here step-by-step:
-             common, services/payments-api, services/ledger-service, services/bank-simulator -->
+        <module>common</module>
+        <!-- Remaining modules will be registered step-by-step:
+             services/payments-api, services/ledger-service, services/bank-simulator -->
     </modules>
 
     <properties>
