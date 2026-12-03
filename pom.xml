@@ -22,8 +22,8 @@
     <modules>
         <module>common</module>
         <module>services/payments-api</module>
-        <!-- Remaining modules will be registered step-by-step:
-             services/ledger-service, services/bank-simulator -->
+        <module>services/ledger-service</module>
+        <module>services/bank-simulator</module>
     </modules>
 
     <properties>
