@@ -26,6 +26,7 @@ ledgerline/
 ## Stack & Version Baseline
 
 - **Java 25** & **Spring Boot 4.2.0**: Bumped intentionally from Spring Boot `4.0.x` (whose free OSS support ends on 31 December 2026) to `4.2.0` (supported through 31 December 2027). Uses Spring Boot 4 starter conventions (`spring-boot-starter-webmvc`, `spring-boot-starter-flyway`, `spring-boot-starter-aspectj`, and `*-test` starters).
+- **No Lombok**: Uses Java 25 `record`s for DTOs and value objects, and explicit hand-written JPA entities to avoid `@Data`/lazy-loading traps and compiler coupling (formal ADR to follow).
 - **Supporting libraries (pinned in root `pom.xml`)**:
   - `resilience4j` `2.4.0` (first release with `resilience4j-spring-boot4`)
   - `springdoc-openapi-starter-webmvc-ui` `3.2.1` (Spring Boot 4.2 compatible)

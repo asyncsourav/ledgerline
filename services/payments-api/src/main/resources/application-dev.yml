@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${PAYMENTS_DB_URL:jdbc:postgresql://localhost:5432/payments_db}
+    username: ${PAYMENTS_DB_USER:ledgerline}
+    password: ${PAYMENTS_DB_PASSWORD:ledgerline}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+management:
+  endpoint:
+    health:
+      show-details: always
