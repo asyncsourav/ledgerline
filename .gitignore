@@ -37,6 +37,9 @@ dist-ssr/
 logs/
 jacoco.exec
 
+# Personal Interview Notes (local only)
+others/
+
 # OS Files
 .DS_Store
 Thumbs.db
