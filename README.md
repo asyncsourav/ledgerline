@@ -22,3 +22,13 @@ ledgerline/
 ```
 
 > Note: A shared `common/` Maven module (for immutable `Money` value types, error models, and correlation-ID constants with no Spring web dependencies) will also sit alongside the services under the multi-module Maven build.
+
+## Stack & Version Baseline
+
+- **Java 25** & **Spring Boot 4.2.0**: Bumped intentionally from Spring Boot `4.0.x` (whose free OSS support ends on 31 December 2026) to `4.2.0` (supported through 31 December 2027). Uses Spring Boot 4 starter conventions (`spring-boot-starter-webmvc`, `spring-boot-starter-flyway`, `spring-boot-starter-aspectj`, and `*-test` starters).
+- **Supporting libraries (pinned in root `pom.xml`)**:
+  - `resilience4j` `2.4.0` (first release with `resilience4j-spring-boot4`)
+  - `springdoc-openapi-starter-webmvc-ui` `3.2.1` (Spring Boot 4.2 compatible)
+  - `bucket4j` `8.23.0` (`bucket4j_jdk17-core` / `bucket4j_jdk17-lettuce`)
+  - `jqwik` `1.9.3` (pinned before 1.10+; JUnit Platform discovery to be verified when added)
+  - `wiremock-standalone` `3.13.2`

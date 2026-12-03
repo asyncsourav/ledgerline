@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.10</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -29,11 +29,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Third-party library versions not managed by Spring Boot BOM -->
-        <springdoc.version>3.0.3</springdoc.version>
-        <resilience4j.version>2.3.0</resilience4j.version>
-        <bucket4j.version>8.14.0</bucket4j.version>
+        <springdoc.version>3.2.1</springdoc.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
+        <bucket4j.version>8.23.0</bucket4j.version>
+        <!-- Pinned to 1.9.3 (last 1.9.x before 1.10+ licensing change); verify JUnit Platform discovery when added -->
         <jqwik.version>1.9.3</jqwik.version>
-        <wiremock.version>3.13.1</wiremock.version>
+        <wiremock.version>3.13.2</wiremock.version>
     </properties>
 
     <dependencyManagement>
