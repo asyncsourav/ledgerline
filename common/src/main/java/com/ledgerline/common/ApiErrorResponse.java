@@ -2,6 +2,8 @@ package com.ledgerline.common;
 
 import java.time.Instant;
 
+
+
 /**
  * Standard error response returned by all Ledgerline services when something fails.
  *
