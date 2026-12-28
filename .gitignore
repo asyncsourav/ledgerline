@@ -34,3 +34,6 @@ dist-ssr/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Personal interview preparation notes
+docs/
