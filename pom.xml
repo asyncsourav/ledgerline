@@ -33,6 +33,7 @@
         <resilience4j.version>2.2.0</resilience4j.version>
         <jacoco.version>0.8.14</jacoco.version>
         <jqwik.version>1.10.2</jqwik.version>
+        <wiremock.version>3.13.3</wiremock.version>
     </properties>
 
     <dependencyManagement>
@@ -63,6 +64,12 @@
                 <groupId>net.jqwik</groupId>
                 <artifactId>jqwik</artifactId>
                 <version>${jqwik.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.wiremock</groupId>
+                <artifactId>wiremock-standalone</artifactId>
+                <version>${wiremock.version}</version>
                 <scope>test</scope>
             </dependency>
         </dependencies>
