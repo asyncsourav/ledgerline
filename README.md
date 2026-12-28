@@ -12,6 +12,7 @@ This project uses a **monorepo**, which simply means all parts of Ledgerline liv
 
 ```text
 ledgerline/
+├── common/                # Shared library (Money, ErrorResponse, correlation ID constants)
 ├── services/
 │   ├── payments-api/      # Public API that merchants call (port 8080)
 │   ├── ledger-service/    # Keeps the double-entry money records (port 8081)
@@ -23,6 +24,7 @@ ledgerline/
 ```
 
 ### What each folder does
+- **`common/`** — Pure Java shared library (no Spring web code) holding the Money value type, standard ErrorResponse shape, and correlation ID constants shared across services.
 - **`services/payments-api/`** — The main entry point for merchants. It handles API keys, creates payments, prevents duplicate charges (idempotency), tracks payment status changes, and talks to the ledger and the fake bank.
 - **`services/ledger-service/`** — The "accounting book" of the system. It stores accounts, journal entries, and balances using double-entry bookkeeping. Only `payments-api` is allowed to call it.
 - **`services/bank-simulator/`** — A fake bank service used for testing and demos. We can make it succeed normally, respond slowly, return an error, or accept a request and hang.
