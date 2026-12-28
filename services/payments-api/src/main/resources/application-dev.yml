@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${PAYMENTS_DB_URL:jdbc:postgresql://localhost:5432/payments_db}
+    username: ${PAYMENTS_DB_USER:payments}
+    password: ${PAYMENTS_DB_PASSWORD:payments_dev}
+
+management:
+  endpoint:
+    health:
+      show-details: always
