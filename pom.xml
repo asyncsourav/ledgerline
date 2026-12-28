@@ -20,6 +20,7 @@
     <description>Simulated payments engine with double-entry ledger, idempotency, and concurrency control</description>
 
     <modules>
+        <module>common</module>
     </modules>
 
     <properties>
