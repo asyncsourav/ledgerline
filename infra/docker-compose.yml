@@ -1,0 +1,38 @@
+services:
+  payments-db:
+    image: postgres:16
+    container_name: ledgerline-payments-db
+    environment:
+      POSTGRES_DB: payments_db
+      POSTGRES_USER: ${PAYMENTS_DB_USER:-payments}
+      POSTGRES_PASSWORD: ${PAYMENTS_DB_PASSWORD:-payments_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - payments-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PAYMENTS_DB_USER:-payments} -d payments_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ledger-db:
+    image: postgres:16
+    container_name: ledgerline-ledger-db
+    environment:
+      POSTGRES_DB: ledger_db
+      POSTGRES_USER: ${LEDGER_DB_USER:-ledger}
+      POSTGRES_PASSWORD: ${LEDGER_DB_PASSWORD:-ledger_dev}
+    ports:
+      - "5433:5432"
+    volumes:
+      - ledger-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LEDGER_DB_USER:-ledger} -d ledger_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  payments-db-data:
+  ledger-db-data:
