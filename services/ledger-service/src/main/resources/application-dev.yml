@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${LEDGER_DB_URL:jdbc:postgresql://localhost:5433/ledger_db}
+    username: ${LEDGER_DB_USER:ledger}
+    password: ${LEDGER_DB_PASSWORD:ledger_dev}
+
+management:
+  endpoint:
+    health:
+      show-details: always
