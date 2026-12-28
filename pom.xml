@@ -23,6 +23,7 @@
         <module>common</module>
         <module>services/payments-api</module>
         <module>services/ledger-service</module>
+        <module>services/bank-simulator</module>
     </modules>
 
     <properties>

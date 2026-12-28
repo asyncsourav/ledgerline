@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: bank-simulator
+
+server:
+  port: 8082
